@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herní Anketa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Jaká je nejlepší herní platforma?</h1>
+
+        <div id="voting-section">
+            <div class="options">
+                <label><input type="radio" name="platform" value="pc"> PC</label>
+                <label><input type="radio" name="platform" value="ps"> PlayStation</label>
+                <label><input type="radio" name="platform" value="xbox"> Xbox</label>
+                <label><input type="radio" name="platform" value="switch"> Nintendo Switch</label>
+            </div>
+            <div class="actions">
+                <button onclick="submitVote()">Odeslat hlas</button>
+                <button class="secondary" onclick="showResultsOnly()">Jen ukázat výsledky</button>
+            </div>
+            <p id="vote-error" class="error"></p>
+        </div>
+
+        <div id="results-section" class="hidden">
+            <h2>Aktuální výsledky:</h2>
+            <ul id="results-list"></ul>
+            
+            <button onclick="showVoting()">Zpět k hlasování</button>
+
+            <div class="admin-panel">
+                <h3>Administrace</h3>
+                <input type="password" id="reset-token" placeholder="Zadejte admin token">
+                <button class="danger" onclick="resetVotes()">Resetovat hlasy</button>
+                <p id="admin-message"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
